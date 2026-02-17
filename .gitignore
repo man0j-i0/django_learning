@@ -1,0 +1,113 @@
+############################
+# Python
+############################
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+############################
+# Virtual Environments
+############################
+env/
+venv/
+.venv/
+ENV/
+
+############################
+# Django
+############################
+*.log
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+static/
+
+############################
+# Django Secrets
+############################
+.env
+.env.*
+!.env.example
+
+############################
+# Celery / Redis
+############################
+celerybeat-schedule
+celerybeat.pid
+
+############################
+# Pytest / Coverage
+############################
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+############################
+# Docker
+############################
+*.pid
+docker-data/
+docker-volumes/
+*.tar
+
+############################
+# Postgres
+############################
+*.sql
+*.dump
+pgdata/
+postgres-data/
+
+############################
+# NGINX
+############################
+nginx/logs/
+nginx/conf.d/*.conf
+
+############################
+# OS Files
+############################
+.DS_Store
+Thumbs.db
+desktop.ini
+
+############################
+# VS Code
+############################
+.vscode/
+!.vscode/extensions.json
+
+############################
+# WSL
+############################
+.wslconfig
+
+############################
+# Node (if frontend later)
+############################
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+############################
+# Logs
+############################
+logs/
+*.log
+
+############################
+# Backup & Scripts
+############################
+backups/
+*.bak
+*.tmp
