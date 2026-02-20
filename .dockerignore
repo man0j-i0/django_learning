@@ -1,0 +1,5 @@
+.idead
+venv
+**/.git
+.gitignore
+.vscode

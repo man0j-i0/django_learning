@@ -1,0 +1,46 @@
+#!/bin/bash
+
+set -o errexit
+
+set -o pipefail
+
+set -o nounset
+
+if [ -z "${POSTGRES_USER}" ]; then
+    base_postgres_image_default_user="postgres"
+    export POSTGRES_USER=${base_postgres_image_default_user}
+fi
+
+export DATABASE_URL="postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}"
+
+python << END
+import sys
+import time
+import psycopg2
+suggest_uncrecoverable_after = 30
+start_time = time.time()
+while True:
+    try:
+        conn = psycopg2.connect(
+            dbname="${POSTGRES_DB}",
+            user="${POSTGRES_USER}",
+            password="${POSTGRES_PASSWORD}",
+            host="${POSTGRES_HOST}",
+            port="${POSTGRES_PORT}",
+        )
+        conn.close()
+        print("Database is ready!")
+        break
+    except psycopg2.OperationalError as e:
+        sys.stderr.write("Waiting for database to be ready...\n")
+        elapsed_time = time.time() - start_time
+        if elapsed_time > suggest_uncrecoverable_after:
+            print(f"Database connection failed after {elapsed_time:.1f} seconds. This may indicate an unrecoverable issue: {e}", file=sys.stderr)
+        else:
+            print(f"Database connection failed (attempting for {elapsed_time:.1f} seconds): {e}", file=sys.stderr)
+        time.sleep(1)
+END
+
+>&2 echo "PostgreSQL is available!"
+
+exec "$@"
