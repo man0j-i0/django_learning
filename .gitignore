@@ -20,6 +20,9 @@ env/
 venv/
 .venv/
 ENV/
+.envs/*
+!.envs/.local/
+
 
 ############################
 # Django
@@ -28,6 +31,7 @@ ENV/
 local_settings.py
 db.sqlite3
 media/
+mediafiles/
 staticfiles/
 static/
 
